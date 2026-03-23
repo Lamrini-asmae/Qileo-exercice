@@ -10,11 +10,19 @@ class BeneficiaryController extends Controller
 {
     public function store(StoreBeneficiaryRequest $request)
     {
+       try {
         $beneficiary = Beneficiary::create($request->validated());
 
-        return response()->json([
-            'success' => true,
-            'beneficiary' => $beneficiary
-        ], 201);
+            return response()->json([
+                'success' => true,
+                'beneficiary' => $beneficiary
+            ], 201);
+            
+        } catch (\Exception $e) {
+            return response()->json([
+                'error' => 'Server error',
+                'message' => $e->getMessage(),
+            ], 500);
+        }
     }
 }
